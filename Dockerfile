@@ -4,7 +4,7 @@
 # Base image pinned by digest: every build uses exactly the same
 # image (a re-pushed "26-alpine" tag cannot change it silently).
 # Renovate keeps the digest up to date.
-FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS build
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 
 WORKDIR /app
 
@@ -51,7 +51,7 @@ RUN npm prune --omit=dev \
 # ============================================================
 # STAGE 2 - RUNTIME
 # ============================================================
-FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS runner
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS runner
 
 WORKDIR /app
 
